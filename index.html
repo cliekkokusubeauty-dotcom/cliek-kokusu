@@ -47,8 +47,11 @@
       color: inherit;
     }
 
-    button {
+    button, input {
       font-family: 'Cairo', sans-serif;
+    }
+
+    button {
       cursor: pointer;
       border: none;
     }
@@ -58,14 +61,14 @@
       flex-shrink: 0;
     }
 
-    /* Header */
+    /* Pink Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-light);
+      background: linear-gradient(90deg, var(--pink-dark) 0%, var(--pink-primary) 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 20px rgba(158, 42, 85, 0.22);
     }
 
     .header-inner {
@@ -76,62 +79,120 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .brand-link-top {
-      font-size: 1.02rem;
-      font-weight: 800;
+    .header-social {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pink-social-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .pink-social-btn:hover {
+      background: #FFFFFF;
       color: var(--pink-dark);
-      white-space: nowrap;
+      transform: translateY(-2px);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
-    .icon-btn {
-      width: 35px;
-      height: 35px;
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 3px 6px 3px 10px;
+      transition: background 0.2s ease, width 0.25s ease;
+    }
+
+    .search-box.open,
+    .search-box:focus-within {
+      background: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .search-input {
+      width: 120px;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 4px;
+    }
+
+    .search-box.open .search-input,
+    .search-box:focus-within .search-input {
+      width: 155px;
+      color: var(--text-main);
+    }
+
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .search-box.open .search-input::placeholder,
+    .search-box:focus-within .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-icon-btn {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--pink-soft);
-      color: var(--pink-dark);
-      border: 1px solid var(--pink-blush);
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      background: transparent;
+      color: #FFFFFF;
     }
 
-    .icon-btn:hover {
-      transform: translateY(-2px);
-      background: var(--pink-primary);
-      color: #FFFFFF;
+    .search-box.open .search-icon-btn,
+    .search-box:focus-within .search-icon-btn {
+      color: var(--pink-dark);
     }
 
     .cart-trigger-btn {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: var(--pink-primary);
-      color: #FFFFFF;
+      background: #FFFFFF;
+      color: var(--pink-dark);
       font-size: 0.82rem;
       font-weight: 800;
       padding: 7px 14px;
       border-radius: 999px;
-      box-shadow: 0 6px 16px rgba(200, 75, 120, 0.28);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
       transition: background 0.2s ease, transform 0.2s ease;
     }
 
     .cart-trigger-btn:hover {
-      background: var(--pink-dark);
+      background: var(--pink-soft);
       transform: translateY(-1px);
     }
 
     .cart-badge {
-      background: #FFFFFF;
-      color: var(--pink-dark);
+      background: var(--pink-primary);
+      color: #FFFFFF;
       font-size: 0.72rem;
       font-weight: 800;
       min-width: 19px;
@@ -143,7 +204,7 @@
       padding: 0 5px;
     }
 
-    /* Hero Banner + Elegant Logo Below */
+    /* Hero Banner + Small Logo Below */
     .hero-wrapper {
       max-width: 1240px;
       margin: 16px auto 0;
@@ -153,7 +214,7 @@
     .hero-section {
       position: relative;
       width: 100%;
-      height: 350px;
+      height: 360px;
       border-radius: 22px;
       overflow: hidden;
       background: #24151B;
@@ -162,7 +223,7 @@
 
     @media (min-width: 768px) {
       .hero-section {
-        height: 440px;
+        height: 450px;
       }
     }
 
@@ -170,16 +231,15 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
+      object-position: center 20%;
       display: block;
-      opacity: 0.76;
       cursor: pointer;
     }
 
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(26, 14, 19, 0.86) 0%, rgba(26, 14, 19, 0.45) 60%, rgba(26, 14, 19, 0.12) 100%);
+      background: linear-gradient(90deg, rgba(26, 14, 19, 0.84) 0%, rgba(26, 14, 19, 0.42) 58%, rgba(26, 14, 19, 0.08) 100%);
       display: flex;
       align-items: center;
       pointer-events: none;
@@ -236,11 +296,9 @@
       transform: translateY(-2px);
     }
 
-    /* Logo Showcase right below banner */
+    /* Small Logo Showcase right below banner */
     .logo-showcase {
-      margin-top: -38px;
-      position: relative;
-      z-index: 10;
+      margin-top: 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -248,18 +306,18 @@
     }
 
     .logo-frame {
-      width: 102px;
-      height: 102px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      padding: 4px;
+      padding: 3px;
       background: linear-gradient(135deg, var(--gold-accent), #FCE8AE, var(--pink-primary));
-      box-shadow: 0 14px 28px rgba(43, 30, 35, 0.18);
+      box-shadow: 0 8px 20px rgba(43, 30, 35, 0.14);
       cursor: pointer;
       transition: transform 0.25s ease;
     }
 
     .logo-frame:hover {
-      transform: scale(1.04);
+      transform: scale(1.06);
     }
 
     .logo-frame img {
@@ -272,14 +330,14 @@
     }
 
     .logo-caption-title {
-      margin-top: 8px;
-      font-size: 1.15rem;
+      margin-top: 6px;
+      font-size: 0.95rem;
       font-weight: 800;
       color: var(--pink-dark);
     }
 
     .logo-caption-sub {
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       font-weight: 600;
     }
@@ -288,7 +346,7 @@
     .catalog-section {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 28px 16px 56px;
+      padding: 24px 16px 56px;
     }
 
     .section-head {
@@ -539,6 +597,17 @@
       color: var(--pink-primary);
       border-bottom: 1.5px solid var(--pink-primary);
       padding-bottom: 2px;
+    }
+
+    .empty-search {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-weight: 700;
     }
 
     /* Footer */
@@ -815,32 +884,16 @@
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- Pink Header -->
   <header class="site-header">
     <div class="header-inner">
-      <a href="#top" class="brand-link-top">Çliek Kokusu</a>
-
-      <div class="header-actions">
-        <a
-          href="https://www.instagram.com/pharmacist_1120?dmpr=MTM5MW84cGxxam1wNQ=="
-          target="_blank"
-          rel="noopener noreferrer"
-          class="icon-btn"
-          title="Instagram"
-          aria-label="Instagram"
-        >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-        </a>
-
+      <!-- Facebook & Instagram icons on the left/social side -->
+      <div class="header-social">
         <a
           href="https://www.facebook.com/share/1CUvWtNsnk/?mibextid=wwXIfr"
           target="_blank"
           rel="noopener noreferrer"
-          class="icon-btn"
+          class="pink-social-btn"
           title="Facebook"
           aria-label="Facebook"
         >
@@ -850,30 +903,39 @@
         </a>
 
         <a
-          href="https://www.tiktok.com/@dr.shimaa03?_r=1&_t=ZS-9C4WW8a5lPb"
+          href="https://www.instagram.com/pharmacist_1120?dmpr=MTM5MW84cGxxam1wNQ=="
           target="_blank"
           rel="noopener noreferrer"
-          class="icon-btn"
-          title="TikTok"
-          aria-label="TikTok"
-        >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path>
-          </svg>
-        </a>
-
-        <a
-          href="https://wa.me/201025403293"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="icon-btn"
-          title="WhatsApp"
-          aria-label="WhatsApp"
+          class="pink-social-btn"
+          title="Instagram"
+          aria-label="Instagram"
         >
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
           </svg>
         </a>
+      </div>
+
+      <!-- Search + Cart -->
+      <div class="header-actions">
+        <div id="search-box" class="search-box">
+          <button type="button" class="search-icon-btn" onclick="focusSearch()" aria-label="بحث">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="ابحث عن منتج..."
+            oninput="handleSearch(this.value)"
+            aria-label="ابحث عن منتج"
+          />
+        </div>
 
         <button type="button" class="cart-trigger-btn" onclick="openCart()" aria-label="السلة">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -888,21 +950,21 @@
     </div>
   </header>
 
-  <!-- Main Banner + Elegant Logo Below -->
+  <!-- Main Banner (Girl Image) + Small Logo Below -->
   <div id="top" class="hero-wrapper">
     <section class="hero-section">
       <img
-        src="bundle.jpg.JPG"
-        alt="مجموعة العناية من Çliek Kokusu Beauty"
+        src="hero-banner.jpg"
+        alt="Çliek Kokusu Beauty - سر جمالك الطبيعي"
         class="hero-img"
-        onclick="openHeroOrLogo('bundle.jpg.JPG', 'مجموعة Çliek Kokusu المتكاملة', 'تركيبات مختارة بعناية لنعومة وترطيب يدوم.')"
+        onclick="openHeroOrLogo('hero-banner.jpg', 'Çliek Kokusu — سر جمالك الطبيعي', 'Natural beauty wisdom — تشكيلة مختارة من منتجات العناية بالشعر والبشرة.')"
       />
       <div class="hero-overlay">
         <div class="hero-content">
           <span class="hero-badge">عروض 30%</span>
-          <h1 class="hero-title">جمالك يبدأ بعناية ناعمة وموثوقة</h1>
-          <p class="hero-desc">تشكيلة مختارة من منتجات العناية بالشعر والبشرة بلمسة فاخرة وسهلة الطلب.</p>
-          <a href="#products" class="hero-cta">تصفح المنتجات</a>
+          <h1 class="hero-title">Çliek Kokusu — سر جمالك الطبيعي</h1>
+          <p class="hero-desc">Natural beauty wisdom — تشكيلة مختارة من منتجات العناية بالشعر والبشرة بلمسة ناعمة وسهلة الطلب.</p>
+          <a href="#products" class="hero-cta">تسوقي الآن</a>
         </div>
       </div>
     </section>
@@ -1074,6 +1136,8 @@
       }
     ];
 
+    let currentSearchQuery = "";
+
     function getInflatedBeforePrice(sellPrice) {
       return Math.round(sellPrice * (1 + PROMO_PERCENT / 100));
     }
@@ -1106,9 +1170,34 @@
       return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
+    function focusSearch() {
+      const box = document.getElementById("search-box");
+      const input = document.getElementById("search-input");
+      box.classList.add("open");
+      input.focus();
+    }
+
+    function handleSearch(query) {
+      currentSearchQuery = query.trim().toLowerCase();
+      renderProducts();
+    }
+
     function renderProducts() {
       const grid = document.getElementById("products-grid");
-      const cardsHtml = products.map((p) => {
+      const filtered = currentSearchQuery
+        ? products.filter(
+            (p) =>
+              p.title.toLowerCase().includes(currentSearchQuery) ||
+              p.desc.toLowerCase().includes(currentSearchQuery)
+          )
+        : products;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-search">لا توجد منتجات مطابقة لبحثك "${currentSearchQuery}".</div>`;
+        return;
+      }
+
+      const cardsHtml = filtered.map((p) => {
         const beforePrice = getInflatedBeforePrice(p.sellPrice);
         const finalPrice = p.sellPrice;
         const orderHref = getOrderUrl(p.title, finalPrice, 1);
@@ -1147,23 +1236,25 @@
         `;
       });
 
-      const featureCardHtml = `
-        <div class="feature-square-card">
-          <span class="feature-tag">عروض ${PROMO_PERCENT}%</span>
-          <h3 class="feature-heading">روتين يومي يليق ببشرتك وشعرك</h3>
-          <p class="feature-copy">اختاري منتجاتك بسهولة واطلبيها مباشرة أو أضيفيها للسلة.</p>
-          <a
-            href="https://www.instagram.com/pharmacist_1120?dmpr=MTM5MW84cGxxam1wNQ=="
-            target="_blank"
-            rel="noopener noreferrer"
-            class="feature-link"
-          >
-            Instagram
-          </a>
-        </div>
-      `;
+      if (!currentSearchQuery && cardsHtml.length >= 3) {
+        const featureCardHtml = `
+          <div class="feature-square-card">
+            <span class="feature-tag">عروض ${PROMO_PERCENT}%</span>
+            <h3 class="feature-heading">روتين يومي يليق ببشرتك وشعرك</h3>
+            <p class="feature-copy">اختاري منتجاتك بسهولة واطلبيها مباشرة أو أضيفيها للسلة.</p>
+            <a
+              href="https://www.instagram.com/pharmacist_1120?dmpr=MTM5MW84cGxxam1wNQ=="
+              target="_blank"
+              rel="noopener noreferrer"
+              class="feature-link"
+            >
+              Instagram
+            </a>
+          </div>
+        `;
+        cardsHtml.splice(3, 0, featureCardHtml);
+      }
 
-      cardsHtml.splice(3, 0, featureCardHtml);
       grid.innerHTML = cardsHtml.join("");
     }
 
