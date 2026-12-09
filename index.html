@@ -82,7 +82,6 @@
       font-size: 1.02rem;
       font-weight: 800;
       color: var(--pink-dark);
-      letter-spacing: 0.2px;
       white-space: nowrap;
     }
 
@@ -432,7 +431,6 @@
       flex-wrap: wrap;
     }
 
-    /* Subtle strikethrough on displayed pre-discount price */
     .strike-before {
       font-size: 0.78rem;
       color: #9D8C93;
@@ -1033,53 +1031,74 @@
 
   <script>
     const WHATSAPP_NUMBER = "201025403293";
-    const DISCOUNT_PERCENT = 30;
+    const PROMO_PERCENT = 30;
+    const CART_STORAGE_KEY = "cliek_kokusu_cart_v1";
 
-    // targetFinalPrice = السعر النهائي المطلوب في الآخر (اللي هيفضل ثابت في التوتال والطلب)
-    // الكود يحسب السعر اللي قبله بزيادة 30% كعرض شكلي فقط
+    // sellPrice = سعر البيع الفعلي المطلوب (واللي هيطلع في النهاية وفي التوتال)
+    // الكود بيضيف 30% كعرض وهمي قبل الخصم، ولما يتخصم 30% بيرجع لنفس sellPrice بالظبط
     const products = [
       {
         id: "butter",
         title: "زبدة العناية والترطيب",
         desc: "ترطيب عميق وملمس غني لبشرة أكثر نعومة.",
         img: "butter.jpg.JPG",
-        targetFinalPrice: 175
+        sellPrice: 175
       },
       {
         id: "cleanser",
         title: "غسول لطيف ومنعش",
         desc: "ينظف بلطف ويحافظ على توازن البشرة اليومي.",
         img: "cleanser.jpg.JPG",
-        targetFinalPrice: 140
+        sellPrice: 140
       },
       {
         id: "shampoo",
         title: "شامبو العناية بالشعر",
         desc: "تنظيف متوازن ولمعان صحي للشعر.",
         img: "shampoo.jpg.JPG",
-        targetFinalPrice: 195
+        sellPrice: 195
       },
       {
         id: "duo",
         title: "باقة الثنائي المميزة",
         desc: "تنسيق متكامل لنتيجة أفضل وروتين أسهل.",
         img: "duo.jpg.JPG",
-        targetFinalPrice: 280
+        sellPrice: 280
       },
       {
         id: "bundle",
         title: "الباندل الكامل",
         desc: "مجموعة متكاملة تجمع أبرز منتجات العناية.",
         img: "bundle.jpg.JPG",
-        targetFinalPrice: 420
+        sellPrice: 420
       }
     ];
 
-    let cart = [];
-
-    function getDisplayedBeforePrice(finalPrice) {
-      return Math.round(finalPrice / (1 - DISCOUNT_PERCENT / 100));
+    function getInflatedBeforePrice(sellPrice) {
+      return Math.round(sellPrice * (1 + PROMO_PERCENT / 100));
     }
+
+    function getAfterDiscountCheck(inflatedPrice) {
+      return Math.round(inflatedPrice * (1 - PROMO_PERCENT / 100));
+    }
+
+    function loadCartFromStorage() {
+      try {
+        const saved = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = saved ? JSON.parse(saved) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    let cart = loadCartFromStorage();
 
     function getOrderUrl(title, finalPrice, qty = 1) {
       const total = finalPrice * qty;
@@ -1090,14 +1109,15 @@
     function renderProducts() {
       const grid = document.getElementById("products-grid");
       const cardsHtml = products.map((p) => {
-        const beforePrice = getDisplayedBeforePrice(p.targetFinalPrice);
-        const orderHref = getOrderUrl(p.title, p.targetFinalPrice, 1);
+        const beforePrice = getInflatedBeforePrice(p.sellPrice);
+        const finalPrice = p.sellPrice;
+        const orderHref = getOrderUrl(p.title, finalPrice, 1);
 
         return `
           <article class="product-card">
             <div class="square-media" onclick='openProductLightbox(${JSON.stringify(p.id)})'>
               <img src="${p.img}" alt="${p.title}" />
-              <span class="discount-tag">-${DISCOUNT_PERCENT}%</span>
+              <span class="discount-tag">-${PROMO_PERCENT}%</span>
               <span class="zoom-badge">تكبير</span>
             </div>
             <div class="card-body">
@@ -1106,7 +1126,7 @@
                 <p class="product-desc">${p.desc}</p>
                 <div class="price-row">
                   <span class="strike-before">${beforePrice} ج.م</span>
-                  <span class="final-price">${p.targetFinalPrice} ج.م</span>
+                  <span class="final-price">${finalPrice} ج.م</span>
                 </div>
               </div>
               <div class="card-actions">
@@ -1129,7 +1149,7 @@
 
       const featureCardHtml = `
         <div class="feature-square-card">
-          <span class="feature-tag">عروض ${DISCOUNT_PERCENT}%</span>
+          <span class="feature-tag">عروض ${PROMO_PERCENT}%</span>
           <h3 class="feature-heading">روتين يومي يليق ببشرتك وشعرك</h3>
           <p class="feature-copy">اختاري منتجاتك بسهولة واطلبيها مباشرة أو أضيفيها للسلة.</p>
           <a
@@ -1159,11 +1179,12 @@
           id: prod.id,
           title: prod.title,
           img: prod.img,
-          price: prod.targetFinalPrice,
+          price: prod.sellPrice,
           qty: 1
         });
       }
 
+      saveCartToStorage();
       updateCartUI();
       showToast(`تمت إضافة "${prod.title}" إلى السلة`);
     }
@@ -1176,6 +1197,7 @@
       if (cart[idx].qty <= 0) {
         cart.splice(idx, 1);
       }
+      saveCartToStorage();
       updateCartUI();
     }
 
@@ -1248,7 +1270,8 @@
       const prod = products.find((p) => p.id === productId);
       if (!prod) return;
 
-      const beforePrice = getDisplayedBeforePrice(prod.targetFinalPrice);
+      const beforePrice = getInflatedBeforePrice(prod.sellPrice);
+      const finalPrice = prod.sellPrice;
       const modal = document.getElementById("lightbox");
       document.getElementById("lightbox-img").src = prod.img;
       document.getElementById("lightbox-img").alt = prod.title;
@@ -1256,15 +1279,15 @@
       document.getElementById("lightbox-desc").textContent = prod.desc;
       document.getElementById("lightbox-price").innerHTML = `
         <span class="strike-before">${beforePrice} ج.م</span>
-        <span class="final-price">${prod.targetFinalPrice} ج.م</span>
-        <span class="feature-tag">-${DISCOUNT_PERCENT}%</span>
+        <span class="final-price">${finalPrice} ج.م</span>
+        <span class="feature-tag">-${PROMO_PERCENT}%</span>
       `;
       document.getElementById("lightbox-actions").innerHTML = `
         <a
           class="btn-order-now"
           target="_blank"
           rel="noopener noreferrer"
-          href="${getOrderUrl(prod.title, prod.targetFinalPrice, 1)}"
+          href="${getOrderUrl(prod.title, finalPrice, 1)}"
         >
           اطلب الآن
         </a>
