@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çliek Kokusu Beauty | متجر العناية بالبشرة والشعر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-offwhite: #FAF6F4;
+      --bg-card: #FFFFFF;
+      --pink-primary: #C84B78;
+      --pink-dark: #9E2A55;
+      --pink-soft: #FCEEF3;
+      --pink-blush: #F8DCE6;
+      --gold-accent: #C59B38;
+      --text-main: #2B1E23;
+      --text-muted: #78666D;
+      --border-light: #EFE2E7;
+      --whatsapp: #25D366;
+      --whatsapp-dark: #1EBE5D;
+      --shadow-soft: 0 12px 30px rgba(158, 42, 85, 0.08);
+      --shadow-hover: 0 20px 42px rgba(200, 75, 120, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-offwhite);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Top Announcement Bar */
+    .top-bar {
+      background: linear-gradient(90deg, var(--pink-dark), var(--pink-primary));
+      color: #FFF;
+      font-size: 0.85rem;
+      padding: 9px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .top-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .top-bar-info a:hover {
+      color: #FFE3EE;
+    }
+
+    .top-bar-socials {
+      display: flex;
+      gap: 14px;
+      font-size: 0.98rem;
+    }
+
+    .top-bar-socials a {
+      transition: transform 0.25s, color 0.25s;
+    }
+
+    .top-bar-socials a:hover {
+      transform: translateY(-2px);
+      color: #FFE3EE;
+    }
+
+    /* Main Header */
+    header {
+      background-color: rgba(250, 246, 244, 0.94);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border-light);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-box img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-accent);
+      box-shadow: 0 4px 12px rgba(197, 155, 56, 0.22);
+    }
+
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--pink-dark);
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.78rem;
+      color: var(--gold-accent);
+      letter-spacing: 3.2px;
+      text-transform: uppercase;
+      display: block;
+      margin-top: 2px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    nav a {
+      position: relative;
+      padding: 4px 0;
+      color: var(--text-main);
+      transition: color 0.3s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 2px;
+      background: var(--pink-primary);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--pink-primary);
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-trigger {
+      background: #FFF;
+      color: var(--pink-dark);
+      border: 1.5px solid #EABFD0;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(200, 75, 120, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .cart-trigger:hover {
+      background: var(--pink-primary);
+      color: #FFF;
+      border-color: var(--pink-primary);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: var(--pink-dark);
+      color: #FFF;
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 50px;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .cart-trigger:hover .cart-badge {
+      background: #FFF;
+      color: var(--pink-dark);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 85% 20%, rgba(248, 215, 227, 0.75), transparent 50%),
+        radial-gradient(circle at 15% 85%, rgba(197, 155, 56, 0.12), transparent 45%),
+        linear-gradient(135deg, #FDF5F8 0%, var(--bg-offwhite) 55%, #FCECF2 100%);
+      padding: 54px 5%;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      align-items: center;
+      gap: 42px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFF;
+      color: var(--pink-primary);
+      border: 1px solid #F2C7D7;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(200, 75, 120, 0.07);
+    }
+
+    .hero h1 {
+      font-size: 2.65rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 span {
+      color: var(--pink-primary);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+      color: #FFF;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(158, 42, 85, 0.22);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(158, 42, 85, 0.3);
+    }
+
+    .btn-outline {
+      background: #FFF;
+      color: var(--text-main);
+      padding: 13px 24px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      border: 1.5px solid var(--border-light);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--pink-primary);
+      color: var(--pink-primary);
+      background: var(--pink-soft);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 28px;
+      box-shadow: 0 22px 48px rgba(158, 42, 85, 0.16);
+      border: 5px solid #FFF;
+    }
+
+    /* Features Strip */
+    .features-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 28px 5%;
+      background: #FFF;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px;
+      border-radius: 14px;
+      transition: background 0.25s;
+    }
+
+    .feature-item:hover {
+      background: var(--pink-soft);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--pink-soft);
+      color: var(--pink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      border: 1px solid #F3C9D9;
+    }
+
+    .feature-item h4 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .feature-item p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Products Section */
+    .products-section {
+      padding: 64px 5%;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-header span {
+      color: var(--gold-accent);
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-header h2 {
+      font-size: 2.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 6px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 6px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 26px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-soft);
+      transition: all 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow-hover);
+      border-color: #F0BFD1;
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--pink-primary);
+      color: #FFF;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      z-index: 2;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .badge-tag.gold {
+      background: linear-gradient(135deg, #D4AD4B, var(--gold-accent));
+    }
+
+    .product-img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #FDF7F9;
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img-box img {
+      transform: scale(1.06);
+    }
+
+    .product-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-cat {
+      font-size: 0.78rem;
+      color: var(--pink-primary);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex-grow: 1;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .price {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--pink-dark);
+    }
+
+    .stars {
+      color: #F4B400;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-wa-now {
+      background: var(--whatsapp);
+      color: #FFF;
+      border: none;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.25s, transform 0.2s;
+    }
+
+    .btn-wa-now:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-add-cart {
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      border: 1px solid #EEBFD0;
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--pink-primary);
+      color: #FFF;
+      border-color: var(--pink-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Cart Drawer */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 30, 35, 0.5);
+      backdrop-filter: blur(3px);
+      z-index: 999;
+      display: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .cart-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      left: -400px;
+      width: 100%;
+      max-width: 385px;
+      height: 100vh;
+      background: #FFF;
+      z-index: 1000;
+      box-shadow: 10px 0 32px rgba(0, 0, 0, 0.16);
+      display: flex;
+      flex-direction: column;
+      transition: left 0.35s ease;
+    }
+
+    .cart-drawer.open {
+      left: 0;
+    }
+
+    .cart-header {
+      padding: 20px;
+      background: var(--pink-soft);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-header h3 {
+      font-size: 1.12rem;
+      color: var(--pink-dark);
+    }
+
+    .close-cart {
+      background: #FFF;
+      border: 1px solid var(--border-light);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .cart-item img {
+      width: 62px;
+      height: 62px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid var(--border-light);
+    }
+
+    .cart-item-info {
+      flex-grow: 1;
+    }
+
+    .cart-item-info h4 {
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .cart-item-info span {
+      font-size: 0.85rem;
+      color: var(--pink-primary);
+      font-weight: 700;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid #E5C7D3;
+      background: var(--pink-soft);
+      color: var(--pink-dark);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cart-footer {
+      padding: 20px;
+      border-top: 1px solid var(--border-light);
+      background: var(--bg-offwhite);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .btn-checkout-wa {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #FFF;
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.25s;
+    }
+
+    .btn-checkout-wa:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    /* Floating WhatsApp */
+    .floating-wa {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 58px;
+      height: 58px;
+      background: var(--whatsapp);
+      color: #FFF;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.38);
+      z-index: 90;
+      transition: transform 0.3s;
+    }
+
+    .floating-wa:hover {
+      transform: scale(1.08);
+    }
+
+    /* Footer */
+    footer {
+      background: #24171C;
+      color: #F4E8EC;
+      padding: 46px 5% 24px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 32px;
+      margin-bottom: 30px;
+    }
+
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      color: #FFD6E5;
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand p {
+      font-size: 0.9rem;
+      color: #C9B5BD;
+    }
+
+    .footer-contact h4 {
+      color: #FFF;
+      margin-bottom: 12px;
+      font-size: 1.02rem;
+    }
+
+    .footer-contact p {
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.85rem;
+      color: #A8929A;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 92px;
+      right: 22px;
+      background: var(--text-main);
+      color: #FFF;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      transform: translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+      z-index: 1100;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    @media (max-width: 850px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 36px 5%;
+      }
+      .hero p {
+        margin: 0 auto 24px;
+      }
+      .hero-btns {
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <div class="top-bar-info">
+      <a href="tel:01025403293"><i class="fa-solid fa-phone"></i> 01025403293</a>
+      <span><i class="fa-solid fa-truck-fast"></i> شحن لجميع المحافظات</span>
+    </div>
+    <div class="top-bar-socials">
+      <a href="https://wa.me/201025403293" target="_blank" title="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="#products" title="انستجرام"><i class="fa-brands fa-instagram"></i></a>
+      <a href="#products" title="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <a href="#" class="brand-box">
+      <img src="logo.jpg.JPG" alt="Çliek Kokusu Beauty Logo">
+      <div>
+        <div class="brand-name">Çliek Kokusu</div>
+        <span class="brand-sub">Beauty</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#">الرئيسية</a>
+      <a href="#products">المنتجات</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-trigger" onclick="toggleCart()">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span>السلة</span>
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div>
+      <span class="hero-tag"><i class="fa-solid fa-sparkles"></i> عناية طبيعية فاخرة لبشرتك وشعرك</span>
+      <h1>اكتشفي سر جمالك مع <span>Çliek Kokusu Beauty</span></h1>
+      <p>تركيبات غنية ومغذية خالية من السلفات، مصممة خصيصًا لتمنح شعرك النعومة واللمعان وبشرتك النضارة والترطيب العميق.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">
+          <i class="fa-solid fa-bag-shopping"></i> تسوقي المنتجات الآن
+        </a>
+        <a href="https://wa.me/201025403293?text=السلام%20عليكم،%20حابب%20أستفسر%20عن%20منتجات%20Çliek%20Kokusu%20Beauty" target="_blank" class="btn-outline">
+          <i class="fa-brands fa-whatsapp" style="color:#25D366; font-size:1.2rem;"></i> تواصل واتساب مباشر
+        </a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <img src="bundle.jpg.JPG" alt="December Bundle">
+    </div>
+  </section>
+
+  <!-- Features -->
+  <div class="features-strip">
+    <div class="feature-item">
+      <div class="feature-icon"><i class="fa-solid fa-leaf"></i></div>
+      <div>
+        <h4>خالي من السلفات</h4>
+        <p>آمن تمامًا على الشعر المعالج</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><i class="fa-brands fa-whatsapp"></i></div>
+      <div>
+        <h4>طلب سريع عبر واتساب</h4>
+        <p>تأكيد فوري لأوردرك بضغطة زر</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><i class="fa-solid fa-award"></i></div>
+      <div>
+        <h4>جودة ونتائج مضمونة</h4>
+        <p>ترطيب عميق وعناية متكاملة</p>
+      </div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon"><i class="fa-solid fa-headset"></i></div>
+      <div>
+        <h4>خدمة عملاء متاحة</h4>
+        <p>للاستفسارات: 01025403293</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Grid -->
+  <section class="products-section" id="products">
+    <div class="section-header">
+      <span>OUR COLLECTION</span>
+      <h2>منتجاتنا الأكثر طلبًا</h2>
+      <p>اختاري المنتج اللي يناسب بشرتك وشعرك واطلبيه فورًا على الواتساب أو أضيفيه للسلة</p>
+    </div>
+
+    <div class="products-grid" id="products-container"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>Çliek Kokusu Beauty</h3>
+        <p>وجهتك الأولى لمنتجات العناية بالشعر والبشرة بتركيبات طبيعية وعطور ساحرة تدوم طويلاً.</p>
+      </div>
+      <div class="footer-contact">
+        <h4>تواصل معنا للطلبات والاستفسارات</h4>
+        <p><i class="fa-solid fa-phone" style="color:#C84B78;"></i> <a href="tel:01025403293">01025403293</a></p>
+        <p><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> <a href="https://wa.me/201025403293" target="_blank">01025403293 (واتساب مباشر)</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      جميع الحقوق محفوظة © 2026 Çliek Kokusu Beauty
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/201025403293?text=السلام%20عليكم،%20محتاج%20أعمل%20أوردر%20من%20الموقع" target="_blank" class="floating-wa" title="اطلب عبر واتساب">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-bag-shopping"></i> سلة المشتريات</h3>
+      <button class="close-cart" onclick="toggleCart()">&times;</button>
+    </div>
+    <div class="cart-items" id="cart-items-list">
+      <p style="text-align:center; color:#78666D; margin-top:40px;">السلة فارغة حاليًا</p>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>الإجمالي:</span>
+        <span id="cart-total-price">0 ج.م</span>
+      </div>
+      <button class="btn-checkout-wa" onclick="checkoutWhatsApp()">
+        <i class="fa-brands fa-whatsapp" style="font-size:1.2rem;"></i> إتمام الطلب عبر واتساب
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">تمت إضافة المنتج إلى السلة ✓</div>
+
+  <script>
+    const WHATSAPP_NUMBER = "201025403293";
+
+    const products = [
+      {
+        id: 1,
+        name: "December Bundle العرض المتكامل (4 قطع)",
+        category: "عروض الباندل",
+        price: 720,
+        image: "bundle.jpg.JPG",
+        badge: "عرض خاص",
+        badgeClass: "gold",
+        desc: "مجموعة العناية المتكاملة: سيروم الشعر + شامبو + زبدة الجسم الكريمي + هير ميست."
+      },
+      {
+        id: 2,
+        name: "شامبو مضاد للقشرة خالي من السلفات (220 مل)",
+        category: "العناية بالشعر",
+        price: 350,
+        image: "shampoo.jpg.JPG",
+        badge: "الأكثر مبيعًا",
+        badgeClass: "",
+        desc: "تنظيف عميق لفروة الرأس، يمنحك شعرًا ناعمًا ومنعشًا وخاليًا من القشرة."
+      },
+      {
+        id: 3,
+        name: "غسول الوجه بالفواكه لتنظيف المسام",
+        category: "العناية بالبشرة",
+        price: 200,
+        image: "cleanser.jpg.JPG",
+        badge: "جديد",
+        badgeClass: "",
+        desc: "غسول رغوي لطيف ينقي البشرة ويجدد خلاياها، مناسب للبشرة الدهنية والمختلطة."
+      },
+      {
+        id: 4,
+        name: "زبدة الجسم الكريمي بالفواكه (200 مل)",
+        category: "ترطيب الجسم",
+        price: 250,
+        image: "butter.jpg.JPG",
+        badge: "ترطيب فائق",
+        badgeClass: "",
+        desc: "ترطيب غني وعميق ينعم البشرة الجافة ويتركها برائحة فواكه جذابة ونعومة حريرية."
+      },
+      {
+        id: 5,
+        name: "مجموعة التغذية واللمعان (سيروم + شامبو)",
+        category: "باقات الشعر",
+        price: 350,
+        image: "duo.jpg.JPG",
+        badge: "توفير",
+        badgeClass: "gold",
+        desc: "سيروم بزيت الأرجان لتقليل الهيشان مع شامبو ضد التساقط خالي من السلفات."
+      }
+    ];
+
+    let cart = [];
+
+    function renderProducts() {
+      const container = document.getElementById("products-container");
+      container.innerHTML = products.map(p => `
+        <div class="product-card">
+          ${p.badge ? `<span class="badge-tag ${p.badgeClass}">${p.badge}</span>` : ""}
+          <div class="product-img-box">
+            <img src="${p.image}" alt="${p.name}">
+          </div>
+          <div class="product-body">
+            <span class="product-cat">${p.category}</span>
+            <h3 class="product-title">${p.name}</h3>
+            <p class="product-desc">${p.desc}</p>
+            <div class="product-price-row">
+              <span class="price">${p.price} ج.م</span>
+              <span class="stars">★★★★★</span>
+            </div>
+            <div class="card-actions">
+              <button class="btn-wa-now" onclick="orderSingleNow(${p.id})">
+                <i class="fa-brands fa-whatsapp"></i> اطلب الآن
+              </button>
+              <button class="btn-add-cart" onclick="addToCart(${p.id})">
+                <i class="fa-solid fa-cart-plus"></i> أضف للسلة
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function orderSingleNow(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const msg = `السلام عليكم، حابب أطلب المنتج ده من موقع Çliek Kokusu Beauty:\n\n• المنتج: ${product.name}\n• السعر: ${product.price} ج.م\n\nممكن تفاصيل التوصيل؟`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast("تمت إضافة المنتج إلى السلة ✓");
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cart-count");
+      const listEl = document.getElementById("cart-items-list");
+      const totalEl = document.getElementById("cart-total-price");
+
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = `${totalPrice} ج.م`;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `<p style="text-align:center; color:#78666D; margin-top:40px;">السلة فارغة حاليًا</p>`;
+        return;
+      }
+
+      listEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.name}">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <span>${item.price * item.qty} ج.م</span>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart() {
+      document.getElementById("cart-drawer").classList.toggle("open");
+      document.getElementById("cart-overlay").classList.toggle("open");
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) {
+        showToast("السلة فارغة! أضف منتجات أولاً");
+        return;
+      }
+      let lines = cart.map((item, idx) => `${idx + 1}. ${item.name} (الكمية: ${item.qty}) = ${item.price * item.qty} ج.م`);
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      const msg = `السلام عليكم، حابب أطلب الأوردر ده من موقع Çliek Kokusu Beauty:\n\n${lines.join("\n")}\n\n💰 الإجمالي: ${total} ج.م\n\nفي انتظار تأكيد الأوردر وتفاصيل الشحن.`;
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast");
+      toast.textContent = text;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
