@@ -82,29 +82,31 @@
       flex-wrap: wrap;
     }
 
-    .header-social {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pink-social-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
+    .brand-header-group {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.16);
+      gap: 9px;
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    .pink-social-btn:hover {
+    .header-mini-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
       background: #FFFFFF;
-      color: var(--pink-dark);
-      transform: translateY(-2px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+      flex-shrink: 0;
+    }
+
+    .brand-white-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
     }
 
     .header-actions {
@@ -130,24 +132,24 @@
     }
 
     .search-input {
-      width: 120px;
+      width: 110px;
       background: transparent;
       border: none;
       outline: none;
       color: #FFFFFF;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       padding: 3px 4px;
     }
 
     .search-box.open .search-input,
     .search-box:focus-within .search-input {
-      width: 155px;
+      width: 145px;
       color: var(--text-main);
     }
 
     .search-input::placeholder {
-      color: rgba(255, 255, 255, 0.82);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .search-box.open .search-input::placeholder,
@@ -887,36 +889,11 @@
   <!-- Pink Header -->
   <header class="site-header">
     <div class="header-inner">
-      <!-- Facebook & Instagram icons on the left/social side -->
-      <div class="header-social">
-        <a
-          href="https://www.facebook.com/share/1CUvWtNsnk/?mibextid=wwXIfr"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="pink-social-btn"
-          title="Facebook"
-          aria-label="Facebook"
-        >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path>
-          </svg>
-        </a>
-
-        <a
-          href="https://www.instagram.com/pharmacist_1120?dmpr=MTM5MW84cGxxam1wNQ=="
-          target="_blank"
-          rel="noopener noreferrer"
-          class="pink-social-btn"
-          title="Instagram"
-          aria-label="Instagram"
-        >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
-        </a>
-      </div>
+      <!-- Brand Name in White + Small Logo -->
+      <a href="#top" class="brand-header-group" aria-label="Çliek Kokusu Beauty">
+        <img src="logo.jpg.JPG" alt="لوجو Çliek Kokusu" class="header-mini-logo" />
+        <span class="brand-white-title">Çliek Kokusu</span>
+      </a>
 
       <!-- Search + Cart -->
       <div class="header-actions">
