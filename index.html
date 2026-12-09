@@ -20,10 +20,8 @@
       --text-main: #2B1E23;
       --text-muted: #78666D;
       --border-light: #EFE2E7;
-      --whatsapp: #25D366;
-      --whatsapp-dark: #1EBE5D;
-      --shadow-soft: 0 10px 28px rgba(43, 30, 35, 0.06);
-      --shadow-hover: 0 18px 36px rgba(158, 42, 85, 0.14);
+      --shadow-soft: 0 12px 30px rgba(43, 30, 35, 0.06);
+      --shadow-hover: 0 20px 40px rgba(158, 42, 85, 0.14);
     }
 
     * {
@@ -55,13 +53,18 @@
       border: none;
     }
 
+    svg {
+      display: block;
+      flex-shrink: 0;
+    }
+
     /* Header */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-light);
     }
 
@@ -76,9 +79,10 @@
     }
 
     .brand-link-top {
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--pink-dark);
+      letter-spacing: 0.2px;
       white-space: nowrap;
     }
 
@@ -86,12 +90,11 @@
       display: flex;
       align-items: center;
       gap: 7px;
-      flex-wrap: wrap;
     }
 
-    .social-btn {
-      width: 34px;
-      height: 34px;
+    .icon-btn {
+      width: 35px;
+      height: 35px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -100,32 +103,23 @@
       color: var(--pink-dark);
       border: 1px solid var(--pink-blush);
       transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-      font-size: 0.78rem;
-      font-weight: 800;
     }
 
-    .social-btn:hover {
+    .icon-btn:hover {
       transform: translateY(-2px);
       background: var(--pink-primary);
       color: #FFFFFF;
     }
 
-    .social-btn.wa:hover {
-      background: var(--whatsapp);
-      color: #FFFFFF;
-      border-color: var(--whatsapp);
-    }
-
     .cart-trigger-btn {
-      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       background: var(--pink-primary);
       color: #FFFFFF;
       font-size: 0.82rem;
       font-weight: 800;
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       box-shadow: 0 6px 16px rgba(200, 75, 120, 0.28);
       transition: background 0.2s ease, transform 0.2s ease;
@@ -150,7 +144,7 @@
       padding: 0 5px;
     }
 
-    /* Hero Banner + Logo Below */
+    /* Hero Banner + Elegant Logo Below */
     .hero-wrapper {
       max-width: 1240px;
       margin: 16px auto 0;
@@ -160,10 +154,10 @@
     .hero-section {
       position: relative;
       width: 100%;
-      height: 360px;
-      border-radius: 20px;
+      height: 350px;
+      border-radius: 22px;
       overflow: hidden;
-      background: #2B1E23;
+      background: #24151B;
       box-shadow: var(--shadow-soft);
     }
 
@@ -186,14 +180,14 @@
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(28, 16, 22, 0.85) 0%, rgba(28, 16, 22, 0.45) 60%, rgba(28, 16, 22, 0.12) 100%);
+      background: linear-gradient(90deg, rgba(26, 14, 19, 0.86) 0%, rgba(26, 14, 19, 0.45) 60%, rgba(26, 14, 19, 0.12) 100%);
       display: flex;
       align-items: center;
       pointer-events: none;
     }
 
     .hero-content {
-      padding: 20px 22px;
+      padding: 20px 24px;
       color: #FFFFFF;
       pointer-events: auto;
       max-width: 540px;
@@ -201,9 +195,9 @@
 
     .hero-badge {
       display: inline-block;
-      background: rgba(197, 155, 56, 0.25);
+      background: rgba(197, 155, 56, 0.24);
       border: 1px solid rgba(255, 225, 150, 0.65);
-      color: #FFE5A3;
+      color: #FFE7AC;
       font-size: 0.76rem;
       font-weight: 800;
       padding: 4px 12px;
@@ -212,9 +206,9 @@
     }
 
     .hero-title {
-      font-size: clamp(1.45rem, 3.8vw, 2.4rem);
+      font-size: clamp(1.45rem, 3.8vw, 2.35rem);
       font-weight: 800;
-      line-height: 1.2;
+      line-height: 1.22;
       margin-bottom: 8px;
     }
 
@@ -232,14 +226,20 @@
       color: #FFFFFF;
       font-weight: 800;
       font-size: 0.88rem;
-      padding: 10px 20px;
+      padding: 10px 22px;
       border-radius: 10px;
       box-shadow: 0 8px 20px rgba(200, 75, 120, 0.35);
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    /* Elegant Logo Card right below the hero image */
+    .hero-cta:hover {
+      background: var(--pink-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Logo Showcase right below banner */
     .logo-showcase {
-      margin-top: -34px;
+      margin-top: -38px;
       position: relative;
       z-index: 10;
       display: flex;
@@ -249,12 +249,12 @@
     }
 
     .logo-frame {
-      width: 96px;
-      height: 96px;
+      width: 102px;
+      height: 102px;
       border-radius: 50%;
       padding: 4px;
-      background: linear-gradient(135deg, var(--gold-accent), #F7E1A0, var(--pink-primary));
-      box-shadow: 0 12px 26px rgba(43, 30, 35, 0.16);
+      background: linear-gradient(135deg, var(--gold-accent), #FCE8AE, var(--pink-primary));
+      box-shadow: 0 14px 28px rgba(43, 30, 35, 0.18);
       cursor: pointer;
       transition: transform 0.25s ease;
     }
@@ -432,18 +432,18 @@
       flex-wrap: wrap;
     }
 
-    /* Subtle strikethrough on original price */
-    .old-price {
+    /* Subtle strikethrough on displayed pre-discount price */
+    .strike-before {
       font-size: 0.78rem;
-      color: #9A8A90;
+      color: #9D8C93;
       text-decoration: line-through;
-      text-decoration-thickness: 1.25px;
+      text-decoration-thickness: 1.2px;
       text-decoration-color: rgba(158, 42, 85, 0.65);
       font-weight: 600;
     }
 
-    .new-price {
-      font-size: 0.95rem;
+    .final-price {
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--pink-dark);
     }
@@ -454,7 +454,25 @@
       gap: 6px;
     }
 
-    .add-cart-btn {
+    .btn-order-now {
+      width: 100%;
+      background: var(--pink-primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 8px 10px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .btn-order-now:hover {
+      background: var(--pink-dark);
+    }
+
+    .btn-add-cart {
       width: 100%;
       background: var(--pink-soft);
       color: var(--pink-dark);
@@ -462,33 +480,15 @@
       font-weight: 800;
       font-size: 0.8rem;
       padding: 7px 10px;
-      border-radius: 8px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .add-cart-btn:hover {
-      background: var(--pink-primary);
-      color: #FFFFFF;
-      border-color: var(--pink-primary);
-    }
-
-    .order-wa-btn {
-      width: 100%;
-      background: var(--whatsapp);
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 7px 10px;
-      border-radius: 8px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .order-wa-btn:hover {
-      background: var(--whatsapp-dark);
+    .btn-add-cart:hover {
+      background: #F6D5E1;
     }
 
     /* Editorial Feature Square Card */
@@ -551,28 +551,31 @@
       text-align: center;
     }
 
-    .footer-socials {
+    .footer-icons {
       display: flex;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      align-items: center;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
-    .footer-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .footer-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #FFFFFF;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      transition: background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
-    .footer-pill:hover {
+    .footer-icon-btn:hover {
       background: var(--pink-primary);
       border-color: var(--pink-primary);
+      transform: translateY(-2px);
     }
 
     .footer-copy {
@@ -824,44 +827,62 @@
           href="https://www.instagram.com/pharmacist_1120?dmpr=MTM5MW84cGxxam1wNQ=="
           target="_blank"
           rel="noopener noreferrer"
-          class="social-btn"
-          title="إنستجرام"
+          class="icon-btn"
+          title="Instagram"
           aria-label="Instagram"
         >
-          IG
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
         </a>
+
         <a
           href="https://www.facebook.com/share/1CUvWtNsnk/?mibextid=wwXIfr"
           target="_blank"
           rel="noopener noreferrer"
-          class="social-btn"
-          title="فيسبوك"
+          class="icon-btn"
+          title="Facebook"
           aria-label="Facebook"
         >
-          FB
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path>
+          </svg>
         </a>
+
         <a
           href="https://www.tiktok.com/@dr.shimaa03?_r=1&_t=ZS-9C4WW8a5lPb"
           target="_blank"
           rel="noopener noreferrer"
-          class="social-btn"
-          title="تيك توك"
+          class="icon-btn"
+          title="TikTok"
           aria-label="TikTok"
         >
-          TT
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path>
+          </svg>
         </a>
+
         <a
           href="https://wa.me/201025403293"
           target="_blank"
           rel="noopener noreferrer"
-          class="social-btn wa"
-          title="واتساب"
+          class="icon-btn"
+          title="WhatsApp"
           aria-label="WhatsApp"
         >
-          WA
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
         </a>
 
         <button type="button" class="cart-trigger-btn" onclick="openCart()" aria-label="السلة">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
           <span>السلة</span>
           <span id="cart-count" class="cart-badge">0</span>
         </button>
@@ -876,14 +897,14 @@
         src="bundle.jpg.JPG"
         alt="مجموعة العناية من Çliek Kokusu Beauty"
         class="hero-img"
-        onclick="openLightbox('bundle.jpg.JPG', 'مجموعة Çliek Kokusu المتكاملة', 'تركيبات مختارة بعناية لنعومة وترطيب يدوم — عرض خصم 30%.', 500, 350)"
+        onclick="openHeroOrLogo('bundle.jpg.JPG', 'مجموعة Çliek Kokusu المتكاملة', 'تركيبات مختارة بعناية لنعومة وترطيب يدوم.')"
       />
       <div class="hero-overlay">
         <div class="hero-content">
-          <span class="hero-badge">عروض لفترة محدودة • خصم 30%</span>
+          <span class="hero-badge">عروض 30%</span>
           <h1 class="hero-title">جمالك يبدأ بعناية ناعمة وموثوقة</h1>
-          <p class="hero-desc">تشكيلة مختارة من منتجات العناية بالشعر والبشرة بلمسة فاخرة وسهلة الطلب مباشرة.</p>
-          <a href="#products" class="hero-cta">تصفح العروض</a>
+          <p class="hero-desc">تشكيلة مختارة من منتجات العناية بالشعر والبشرة بلمسة فاخرة وسهلة الطلب.</p>
+          <a href="#products" class="hero-cta">تصفح المنتجات</a>
         </div>
       </div>
     </section>
@@ -891,7 +912,7 @@
     <div class="logo-showcase">
       <div
         class="logo-frame"
-        onclick="openLightbox('logo.jpg.JPG', 'Çliek Kokusu Beauty', 'علامة العناية بالبشرة والشعر', 0, 0)"
+        onclick="openHeroOrLogo('logo.jpg.JPG', 'Çliek Kokusu Beauty', 'علامة العناية بالبشرة والشعر')"
         title="تكبير اللوجو"
       >
         <img src="logo.jpg.JPG" alt="لوجو Çliek Kokusu Beauty" />
@@ -904,8 +925,8 @@
   <!-- Products Square Grid -->
   <main id="products" class="catalog-section">
     <div class="section-head">
-      <h2 class="section-title">المنتجات والعروض (خصم 30%)</h2>
-      <span class="section-hint">اضغط على الصورة للتكبير أو أضف للسلة</span>
+      <h2 class="section-title">المنتجات</h2>
+      <span class="section-hint">اضغط على الصورة للتكبير</span>
     </div>
 
     <div class="products-grid" id="products-grid"></div>
@@ -913,30 +934,59 @@
 
   <!-- Footer -->
   <footer class="site-footer">
-    <div class="footer-socials">
+    <div class="footer-icons">
       <a
         href="https://www.instagram.com/pharmacist_1120?dmpr=MTM5MW84cGxxam1wNQ=="
         target="_blank"
         rel="noopener noreferrer"
-        class="footer-pill"
+        class="footer-icon-btn"
+        title="Instagram"
+        aria-label="Instagram"
       >
-        إنستجرام
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
       </a>
+
       <a
         href="https://www.facebook.com/share/1CUvWtNsnk/?mibextid=wwXIfr"
         target="_blank"
         rel="noopener noreferrer"
-        class="footer-pill"
+        class="footer-icon-btn"
+        title="Facebook"
+        aria-label="Facebook"
       >
-        فيسبوك
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path>
+        </svg>
       </a>
+
       <a
         href="https://www.tiktok.com/@dr.shimaa03?_r=1&_t=ZS-9C4WW8a5lPb"
         target="_blank"
         rel="noopener noreferrer"
-        class="footer-pill"
+        class="footer-icon-btn"
+        title="TikTok"
+        aria-label="TikTok"
       >
-        تيك توك
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path>
+        </svg>
+      </a>
+
+      <a
+        href="https://wa.me/201025403293"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-icon-btn"
+        title="WhatsApp"
+        aria-label="WhatsApp"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
       </a>
     </div>
     <p class="footer-copy">© Çliek Kokusu Beauty — جميع الحقوق محفوظة</p>
@@ -951,18 +1001,7 @@
         <h3 id="lightbox-title" class="lightbox-title"></h3>
         <p id="lightbox-desc" class="lightbox-desc"></p>
         <div id="lightbox-price" class="price-row" style="margin-bottom: 12px;"></div>
-        <div class="card-actions">
-          <button type="button" id="lightbox-add-btn" class="add-cart-btn">أضف للسلة</button>
-          <a
-            id="lightbox-wa"
-            href="https://wa.me/201025403293"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="order-wa-btn"
-          >
-            اطلب عبر واتساب
-          </a>
-        </div>
+        <div id="lightbox-actions" class="card-actions"></div>
       </div>
     </div>
   </div>
@@ -980,11 +1019,11 @@
 
       <div class="cart-foot">
         <div class="cart-total-row">
-          <span>الإجمالي بعد الخصم:</span>
+          <span>الإجمالي:</span>
           <span id="cart-total">0 ج.م</span>
         </div>
-        <button type="button" class="order-wa-btn" onclick="checkoutWhatsApp()">
-          إرسال الطلب عبر واتساب
+        <button type="button" class="btn-order-now" onclick="checkoutWhatsApp()">
+          اطلب الآن
         </button>
       </div>
     </aside>
@@ -994,67 +1033,71 @@
 
   <script>
     const WHATSAPP_NUMBER = "201025403293";
-    const DISCOUNT_RATE = 0.30; // خصم 30%
+    const DISCOUNT_PERCENT = 30;
 
-    // عدّل الأسعار الأصلية (beforeDiscount) حسب رغبتك وسيتم حساب السعر بعد الخصم 30% تلقائيًا
+    // targetFinalPrice = السعر النهائي المطلوب في الآخر (اللي هيفضل ثابت في التوتال والطلب)
+    // الكود يحسب السعر اللي قبله بزيادة 30% كعرض شكلي فقط
     const products = [
       {
         id: "butter",
         title: "زبدة العناية والترطيب",
         desc: "ترطيب عميق وملمس غني لبشرة أكثر نعومة.",
         img: "butter.jpg.JPG",
-        beforeDiscount: 250
+        targetFinalPrice: 175
       },
       {
         id: "cleanser",
         title: "غسول لطيف ومنعش",
         desc: "ينظف بلطف ويحافظ على توازن البشرة اليومي.",
         img: "cleanser.jpg.JPG",
-        beforeDiscount: 200
+        targetFinalPrice: 140
       },
       {
         id: "shampoo",
         title: "شامبو العناية بالشعر",
         desc: "تنظيف متوازن ولمعان صحي للشعر.",
         img: "shampoo.jpg.JPG",
-        beforeDiscount: 280
+        targetFinalPrice: 195
       },
       {
         id: "duo",
         title: "باقة الثنائي المميزة",
         desc: "تنسيق متكامل لنتيجة أفضل وروتين أسهل.",
         img: "duo.jpg.JPG",
-        beforeDiscount: 400
+        targetFinalPrice: 280
       },
       {
         id: "bundle",
         title: "الباندل الكامل",
         desc: "مجموعة متكاملة تجمع أبرز منتجات العناية.",
         img: "bundle.jpg.JPG",
-        beforeDiscount: 600
+        targetFinalPrice: 420
       }
     ];
 
     let cart = [];
-    let currentLightboxProduct = null;
 
-    function getAfterDiscount(price) {
-      return Math.round(price * (1 - DISCOUNT_RATE));
+    function getDisplayedBeforePrice(finalPrice) {
+      return Math.round(finalPrice / (1 - DISCOUNT_PERCENT / 100));
+    }
+
+    function getOrderUrl(title, finalPrice, qty = 1) {
+      const total = finalPrice * qty;
+      const msg = `مرحبا، أريد طلب: ${title} (الكمية: ${qty} — الإجمالي: ${total} ج.م)`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
     function renderProducts() {
       const grid = document.getElementById("products-grid");
       const cardsHtml = products.map((p) => {
-        const afterPrice = getAfterDiscount(p.beforeDiscount);
-        const waMsg = encodeURIComponent(
-          `مرحبا، أريد طلب منتج: ${p.title} (السعر بعد خصم 30%: ${afterPrice} ج.م بدلاً من ${p.beforeDiscount} ج.م)`
-        );
+        const beforePrice = getDisplayedBeforePrice(p.targetFinalPrice);
+        const orderHref = getOrderUrl(p.title, p.targetFinalPrice, 1);
 
         return `
           <article class="product-card">
-            <div class="square-media" onclick='openLightbox(${JSON.stringify(p.img)}, ${JSON.stringify(p.title)}, ${JSON.stringify(p.desc)}, ${p.beforeDiscount}, ${afterPrice}, ${JSON.stringify(p.id)})'>
+            <div class="square-media" onclick='openProductLightbox(${JSON.stringify(p.id)})'>
               <img src="${p.img}" alt="${p.title}" />
-              <span class="discount-tag">-30%</span>
+              <span class="discount-tag">-${DISCOUNT_PERCENT}%</span>
               <span class="zoom-badge">تكبير</span>
             </div>
             <div class="card-body">
@@ -1062,39 +1105,40 @@
                 <h3 class="product-title">${p.title}</h3>
                 <p class="product-desc">${p.desc}</p>
                 <div class="price-row">
-                  <span class="old-price">${p.beforeDiscount} ج.م</span>
-                  <span class="new-price">${afterPrice} ج.م</span>
+                  <span class="strike-before">${beforePrice} ج.م</span>
+                  <span class="final-price">${p.targetFinalPrice} ج.م</span>
                 </div>
               </div>
               <div class="card-actions">
-                <button type="button" class="add-cart-btn" onclick="addToCart('${p.id}')">أضف للسلة</button>
                 <a
-                  class="order-wa-btn"
+                  class="btn-order-now"
                   target="_blank"
                   rel="noopener noreferrer"
-                  href="https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}"
+                  href="${orderHref}"
                 >
-                  اطلب عبر واتساب
+                  اطلب الآن
                 </a>
+                <button type="button" class="btn-add-cart" onclick="addToCart('${p.id}')">
+                  إضافة إلى السلة
+                </button>
               </div>
             </div>
           </article>
         `;
       });
 
-      // إدراج الكارت التعريفي وسط المربعات
       const featureCardHtml = `
         <div class="feature-square-card">
-          <span class="feature-tag">اختياراتنا • -30%</span>
+          <span class="feature-tag">عروض ${DISCOUNT_PERCENT}%</span>
           <h3 class="feature-heading">روتين يومي يليق ببشرتك وشعرك</h3>
-          <p class="feature-copy">تواصل معنا مباشرة عبر منصاتنا لمعرفة أحدث العروض والاختيار الأنسب لك.</p>
+          <p class="feature-copy">اختاري منتجاتك بسهولة واطلبيها مباشرة أو أضيفيها للسلة.</p>
           <a
             href="https://www.instagram.com/pharmacist_1120?dmpr=MTM5MW84cGxxam1wNQ=="
             target="_blank"
             rel="noopener noreferrer"
             class="feature-link"
           >
-            تابعنا على إنستجرام
+            Instagram
           </a>
         </div>
       `;
@@ -1115,13 +1159,13 @@
           id: prod.id,
           title: prod.title,
           img: prod.img,
-          price: getAfterDiscount(prod.beforeDiscount),
+          price: prod.targetFinalPrice,
           qty: 1
         });
       }
 
       updateCartUI();
-      showToast(`تمت إضافة "${prod.title}" للسلة`);
+      showToast(`تمت إضافة "${prod.title}" إلى السلة`);
     }
 
     function changeQty(productId, delta) {
@@ -1147,7 +1191,7 @@
       totalEl.textContent = `${totalPrice} ج.م`;
 
       if (cart.length === 0) {
-        itemsEl.innerHTML = `<div class="cart-empty">السلة فاضية حاليًا، أضف المنتجات اللي تعجبك.</div>`;
+        itemsEl.innerHTML = `<div class="cart-empty">السلة فارغة حاليًا.</div>`;
         return;
       }
 
@@ -1187,52 +1231,59 @@
 
     function checkoutWhatsApp() {
       if (cart.length === 0) {
-        showToast("السلة فاضية الأول");
+        showToast("السلة فارغة الأول");
         return;
       }
 
       const lines = cart.map(
-        (item, i) => `${i + 1}. ${item.title} (${item.qty} قطعة) — ${item.price * item.qty} ج.م`
+        (item, i) => `${i + 1}. ${item.title} (${item.qty}) — ${item.price * item.qty} ج.م`
       );
       const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const text = `مرحبا، أريد تأكيد الطلب التالي من Çliek Kokusu Beauty (خصم 30%):\n${lines.join("\n")}\n\nالإجمالي: ${total} ج.م`;
+      const text = `مرحبا، أريد طلب المنتجات التالية من Çliek Kokusu Beauty:\n${lines.join("\n")}\n\nالإجمالي: ${total} ج.م`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     }
 
-    function openLightbox(imgSrc, title, desc, oldPrice = 0, newPrice = 0, productId = null) {
+    function openProductLightbox(productId) {
+      const prod = products.find((p) => p.id === productId);
+      if (!prod) return;
+
+      const beforePrice = getDisplayedBeforePrice(prod.targetFinalPrice);
       const modal = document.getElementById("lightbox");
-      const img = document.getElementById("lightbox-img");
-      const titleEl = document.getElementById("lightbox-title");
-      const descEl = document.getElementById("lightbox-desc");
-      const priceEl = document.getElementById("lightbox-price");
-      const addBtn = document.getElementById("lightbox-add-btn");
-      const waBtn = document.getElementById("lightbox-wa");
+      document.getElementById("lightbox-img").src = prod.img;
+      document.getElementById("lightbox-img").alt = prod.title;
+      document.getElementById("lightbox-title").textContent = prod.title;
+      document.getElementById("lightbox-desc").textContent = prod.desc;
+      document.getElementById("lightbox-price").innerHTML = `
+        <span class="strike-before">${beforePrice} ج.م</span>
+        <span class="final-price">${prod.targetFinalPrice} ج.م</span>
+        <span class="feature-tag">-${DISCOUNT_PERCENT}%</span>
+      `;
+      document.getElementById("lightbox-actions").innerHTML = `
+        <a
+          class="btn-order-now"
+          target="_blank"
+          rel="noopener noreferrer"
+          href="${getOrderUrl(prod.title, prod.targetFinalPrice, 1)}"
+        >
+          اطلب الآن
+        </a>
+        <button type="button" class="btn-add-cart" onclick="addToCart('${prod.id}')">
+          إضافة إلى السلة
+        </button>
+      `;
 
-      currentLightboxProduct = productId;
-      img.src = imgSrc;
-      img.alt = title;
-      titleEl.textContent = title;
-      descEl.textContent = desc;
+      modal.classList.add("active");
+    }
 
-      if (oldPrice > 0 && newPrice > 0) {
-        priceEl.innerHTML = `
-          <span class="old-price">${oldPrice} ج.م</span>
-          <span class="new-price">${newPrice} ج.م</span>
-          <span class="feature-tag">-30%</span>
-        `;
-        addBtn.style.display = "block";
-        addBtn.onclick = function () {
-          addToCart(productId);
-        };
-      } else {
-        priceEl.innerHTML = "";
-        addBtn.style.display = "none";
-      }
-
-      const msg = encodeURIComponent(`مرحبا، أريد الاستفسار عن: ${title}`);
-      waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-
+    function openHeroOrLogo(imgSrc, title, desc) {
+      const modal = document.getElementById("lightbox");
+      document.getElementById("lightbox-img").src = imgSrc;
+      document.getElementById("lightbox-img").alt = title;
+      document.getElementById("lightbox-title").textContent = title;
+      document.getElementById("lightbox-desc").textContent = desc;
+      document.getElementById("lightbox-price").innerHTML = "";
+      document.getElementById("lightbox-actions").innerHTML = "";
       modal.classList.add("active");
     }
 
